@@ -1,0 +1,19 @@
+# Pipeline eppudu trigger avvalo cheptundi (e.g., main branch lo code push cheste)
+trigger:
+- main
+
+# Ee job ni run cheyadaniki కావలసిన virtual machine (agent)
+pool:
+  vmImage: 'ubuntu-latest'
+
+# Asalu cheyalsina panulu (tasks/steps)
+steps:
+- task: PythonScript@0
+  displayName: 'Add Two Numbers'
+  inputs:
+    scriptSource: 'inline'
+    script: |
+      num1 = 15
+      num2 = 10
+      sum_val = num1 + num2
+      print(f'The sum of {num1} and {num2} is: {sum_val}')
